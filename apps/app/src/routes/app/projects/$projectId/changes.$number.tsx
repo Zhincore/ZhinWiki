@@ -49,7 +49,7 @@ function ChangeRequestPage() {
 
   if (isError) {
     return (
-      <div className="grid h-screen place-items-center px-6">
+      <div className="grid min-h-0 flex-1 place-items-center px-6">
         <QueryErrorState onRetry={() => void refetch()} retrying={isRefetching} />
       </div>
     );
@@ -63,7 +63,7 @@ function ChangeRequestPage() {
     );
   }
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex min-h-0 flex-1 flex-col">
       <ChangeRequestHeader
         projectId={projectId}
         changeRequest={changeRequest}

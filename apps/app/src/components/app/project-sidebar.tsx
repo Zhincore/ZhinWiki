@@ -7,6 +7,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarRail,
   useSidebar,
 } from '@nibleaf/design-system/components/ui/sidebar';
 import type { MessageKey } from '@nibleaf/i18n';
@@ -57,7 +58,7 @@ export function ProjectSidebar({ projectId }: { projectId: string }) {
   ];
 
   return (
-    <Sidebar side={direction === 'rtl' ? 'right' : 'left'} variant="inset">
+    <Sidebar collapsible="icon" side={direction === 'rtl' ? 'right' : 'left'} variant="inset">
       <SidebarHeader>
         <SiteSwitcher projectId={projectId} />
       </SidebarHeader>
@@ -73,11 +74,12 @@ export function ProjectSidebar({ projectId }: { projectId: string }) {
                     onClick={() => setOpenMobile(false)}
                     isActive={item.isActive}
                     render={<Link params={{ projectId }} to={item.to} />}
+                    className="group-data-[collapsible=icon]:justify-center"
                     size="lg"
                     tooltip={t(item.labelKey)}
                   >
                     <item.icon className="size-5" />
-                    <span>{t(item.labelKey)}</span>
+                    <span className="group-data-[collapsible=icon]:hidden">{t(item.labelKey)}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
@@ -86,6 +88,7 @@ export function ProjectSidebar({ projectId }: { projectId: string }) {
       </SidebarContent>
 
       <SidebarAccountFooter />
+      <SidebarRail />
     </Sidebar>
   );
 }

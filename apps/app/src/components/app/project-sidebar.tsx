@@ -49,11 +49,12 @@ export function ProjectSidebar({ projectId }: { projectId: string }) {
                   onClick={() => setOpenMobile(false)}
                   isActive={item.isActive}
                   render={<Link params={{ projectId }} to={item.to} />}
+                  className="group-data-[collapsible=icon]:justify-center"
                   size="lg"
                   tooltip={t(item.labelKey)}
                 >
                   <item.icon className="size-5" />
-                  <span>{t(item.labelKey)}</span>
+                  <span className="group-data-[collapsible=icon]:hidden">{t(item.labelKey)}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}

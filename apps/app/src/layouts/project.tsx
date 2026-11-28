@@ -94,10 +94,11 @@ export function ProjectLayout({ projectId, children }: { projectId: string; chil
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   // The editor is a focused workspace: it renders its own top bar and page-tree
   // sidebar inside the inset, and the nav collapses to the icon rail. A manual
-  // toggle only lasts while the route kind stays the same.
+  // toggle lasts until the route kind changes.
   const focused = isFocusedRoute(pathname);
   const [override, setOverride] = useState<{ open: boolean; focused: boolean } | null>(null);
-  const open = override?.focused === focused ? override.open : !focused;
+  if (override && override.focused !== focused) setOverride(null);
+  const open = override ? override.open : !focused;
 
   // Warm the editor chunk so entering it does not wait on a lazy import.
   useEffect(() => {

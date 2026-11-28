@@ -86,10 +86,11 @@ export function ProjectLayout({ projectId, children }: { projectId: string; chil
   const contributor = project?.viewerRole === 'contributor';
   // The editor and a change request are focused workspaces: they render their own
   // top bar inside the inset, and the nav collapses to the icon rail. A manual
-  // toggle only lasts while the route kind stays the same.
+  // toggle lasts until the route kind changes.
   const focused = isFocusedRoute(pathname);
   const [override, setOverride] = useState<{ open: boolean; focused: boolean } | null>(null);
   const open = override?.focused === focused ? override.open : !focused;
+  useEffect(() => setOverride(null), [focused]);
 
   // Warm the editor chunk so entering it does not wait on a lazy import.
   useEffect(() => {

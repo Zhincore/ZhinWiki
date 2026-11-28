@@ -2,6 +2,7 @@ import { Button } from '@nibleaf/design-system/components/ui/button';
 import { useConfirm } from '@nibleaf/design-system/components/ui/confirm';
 import { ScrollArea } from '@nibleaf/design-system/components/ui/scroll-area';
 import { SegmentedControl, SegmentedControlItem } from '@nibleaf/design-system/components/ui/segmented-control';
+import { SidebarTrigger } from '@nibleaf/design-system/components/ui/sidebar';
 import { Tabs, TabsList, TabsTrigger } from '@nibleaf/design-system/components/ui/tabs';
 import { cn } from '@nibleaf/design-system/lib/utils';
 import { useT } from '@nibleaf/i18n/react';
@@ -685,14 +686,13 @@ function EditorPage() {
     />
   );
 
-  const backContent = (
-    <>
-      <ChevronLeft className="size-4 rtl:-scale-x-100" />
-      {project?.name ? <span className="hidden max-w-[200px] truncate font-medium text-foreground text-sm sm:inline">{project.name}</span> : null}
-    </>
-  );
+  const projectName = project?.name ? (
+    <span className="hidden max-w-[200px] truncate font-medium text-foreground text-sm sm:inline" dir="auto">
+      {project.name}
+    </span>
+  ) : null;
 
-  // Top bar. Main: back + change requests on the left, Edit / configure /
+  // Top bar. Main: nav toggle + change requests on the left, Edit / configure /
   // preview / publish on the right. A change request gets its own header.
   const header = changeRequest ? (
     <ChangeRequestHeader
@@ -719,14 +719,16 @@ function EditorPage() {
           title={t('editor.config.close')}
           aria-label={t('editor.config.close')}
         >
-          {backContent}
+          <ChevronLeft className="size-4 rtl:-scale-x-100" />
+          {projectName}
         </button>
       ) : (
-        <Link to="/app/projects/$projectId" params={{ projectId }} className={BACK_CLASS} title={t('editor.backToDashboard')}>
-          {backContent}
-        </Link>
+        <>
+          <SidebarTrigger />
+          {projectName}
+        </>
       )}
-      {/* Divider only once the project name is loaded — otherwise it dangles next to the chevron. */}
+      {/* Divider only once the project name is loaded — otherwise it dangles next to the toggle. */}
       {project?.name ? <span className="hidden h-5 w-px bg-border sm:block" /> : null}
       {cr === undefined ? (
         <span className="hidden items-center gap-1.5 text-muted-foreground text-xs sm:flex" title={t('changeRequest.mainReadOnlyHint')}>
@@ -771,7 +773,7 @@ function EditorPage() {
 
   if (changeRequestUnavailable) {
     return (
-      <div className="flex h-screen flex-col">
+      <div className="flex min-h-0 flex-1 flex-col">
         {header}
         <section className="grid flex-1 place-items-center px-6 text-center">
           <div className="max-w-sm">
@@ -792,7 +794,7 @@ function EditorPage() {
   }
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex min-h-0 flex-1 flex-col">
       {header}
 
       {/* Editor grid: page-tree sidebar + canvas (+ comments rail). The single row is

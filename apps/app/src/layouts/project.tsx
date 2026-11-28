@@ -89,8 +89,8 @@ export function ProjectLayout({ projectId, children }: { projectId: string; chil
   // toggle lasts until the route kind changes.
   const focused = isFocusedRoute(pathname);
   const [override, setOverride] = useState<{ open: boolean; focused: boolean } | null>(null);
-  const open = override?.focused === focused ? override.open : !focused;
-  useEffect(() => setOverride(null), [focused]);
+  if (override && override.focused !== focused) setOverride(null);
+  const open = override ? override.open : !focused;
 
   // Warm the editor chunk so entering it does not wait on a lazy import.
   useEffect(() => {

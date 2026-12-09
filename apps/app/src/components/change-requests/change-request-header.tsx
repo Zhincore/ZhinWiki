@@ -1,5 +1,6 @@
 import { Badge } from '@nibleaf/design-system/components/ui/badge';
 import { SegmentedControl, SegmentedControlItem } from '@nibleaf/design-system/components/ui/segmented-control';
+import { SidebarTrigger } from '@nibleaf/design-system/components/ui/sidebar';
 import { cn } from '@nibleaf/design-system/lib/utils';
 import type { MessageKey } from '@nibleaf/i18n';
 import { useT } from '@nibleaf/i18n/react';
@@ -40,7 +41,7 @@ export const useChangeRequestAccess = (projectId: string, changeRequest: Pick<Ch
 
 export type ChangeRequestTab = 'overview' | 'editor' | 'changes';
 
-/** Top bar of a change request: back link, title `#n` with status, the
+/** Top bar of a change request: nav toggle, back link, title `#n` with status, the
  *  Overview · Editor · Changes tabs, and page-specific actions on the end. */
 export function ChangeRequestHeader({
   projectId,
@@ -74,6 +75,7 @@ export function ChangeRequestHeader({
 
   return (
     <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-2.5 gap-y-1.5 border-border border-b bg-background px-2 py-2 sm:px-3">
+      <SidebarTrigger />
       <Link
         to={back.to}
         params={{ projectId }}

@@ -411,7 +411,6 @@ export const MESSAGE_IDS = {
   'editor.collapse': 'editor_collapse',
   'editor.expand': 'editor_expand',
   'editor.pages': 'editor_pages',
-  'editor.backToDashboard': 'editor_backtodashboard',
   'editor.config.heading': 'editor_config_heading',
   'editor.config.close': 'editor_config_close',
   'editor.ai.title': 'editor_ai_title',
